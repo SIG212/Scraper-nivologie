@@ -128,7 +128,7 @@ def main():
     env_keys = [k for k in os.environ.keys()]
     print(f"Variabile de mediu disponibile: {env_keys}")
 
-    api_key = os.environ.get("DEEPSEEK_API_KEY")
+    api_key = os.environ.get("GEMINI_API_KEY")
     print(f"DEEPSEEK_API_KEY prezent: {bool(api_key)}")
     
     if not api_key:
