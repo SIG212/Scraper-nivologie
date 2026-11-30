@@ -2,14 +2,14 @@ import os
 import json
 import re
 import requests
-from google import genai
-from google.genai import types
+import base64
+from openai import OpenAI
 from datetime import datetime
 
 # --- Configurare ---
 ANM_PDF_URL = "https://www.meteoromania.ro/Upload-Produse/nivologie/nivologie.pdf"
 OUTPUT_FILE = "date_nivologie.json"
-GEMINI_MODEL = "gemini-2.5-flash"
+DEEPSEEK_MODEL = "deepseek-chat"
 
 PROMPT = """
 Din buletinul nivometeorologic atașat, extrage riscul de avalanșă pentru fiecare masiv montan menționat.
@@ -73,20 +73,38 @@ def download_pdf(url: str) -> bytes:
     return response.content
 
 
-def analyze_with_gemini(pdf_bytes: bytes, api_key: str) -> dict:
-    print(f"[2/4] Inițializare Gemini ({GEMINI_MODEL})...")
-    client = genai.Client(api_key=api_key)
+def pdf_to_text(pdf_bytes: bytes) -> str:
+    """Extrage textul din PDF folosind pypdf."""
+    import pypdf
+    import io
+    reader = pypdf.PdfReader(io.BytesIO(pdf_bytes))
+    text = ""
+    for page in reader.pages:
+        text += page.extract_text() + "\n"
+    return text
 
-    print("[3/4] Trimitere PDF la Gemini pentru analiză...")
-    response = client.models.generate_content(
-        model=GEMINI_MODEL,
-        contents=[
-            types.Part.from_bytes(data=pdf_bytes, mime_type="application/pdf"),
-            PROMPT
-        ]
+
+def analyze_with_deepseek(pdf_bytes: bytes, api_key: str) -> dict:
+    print(f"[2/4] Inițializare DeepSeek ({DEEPSEEK_MODEL})...")
+    client = OpenAI(api_key=api_key, base_url="https://api.deepseek.com")
+
+    print("[3/4] Extragere text din PDF...")
+    pdf_text = pdf_to_text(pdf_bytes)
+    print(f"      Text extras ({len(pdf_text)} caractere)")
+
+    print("      Trimitere la DeepSeek pentru analiză...")
+    response = client.chat.completions.create(
+        model=DEEPSEEK_MODEL,
+        messages=[
+            {
+                "role": "user",
+                "content": f"{PROMPT}\n\nConținutul buletinului:\n{pdf_text}"
+            }
+        ],
+        temperature=0.1
     )
 
-    raw_text = response.text.strip()
+    raw_text = response.choices[0].message.content.strip()
     print(f"      Răspuns primit ({len(raw_text)} caractere)")
     raw_text = re.sub(r"^```(?:json)?\s*", "", raw_text)
     raw_text = re.sub(r"\s*```$", "", raw_text)
@@ -106,13 +124,13 @@ def main():
     print("  Nivo Vision - Procesare Buletin Nivologic ANM")
     print("=" * 50)
 
-    api_key = os.environ.get("GEMINI_API_KEY")
+    api_key = os.environ.get("DEEPSEEK_API_KEY")
     if not api_key:
-        raise ValueError("GEMINI_API_KEY nu este setat!")
+        raise ValueError("DEEPSEEK_API_KEY nu este setat!")
 
     try:
         pdf_bytes = download_pdf(ANM_PDF_URL)
-        data = analyze_with_gemini(pdf_bytes, api_key)
+        data = analyze_with_deepseek(pdf_bytes, api_key)
         save_json(data, OUTPUT_FILE)
 
         print(f"\n✅ Procesare completă! Data: {data.get('data_actualizare', 'N/A')}")
@@ -124,7 +142,7 @@ def main():
         print(f"\n❌ Eroare la descărcarea PDF-ului: {e}")
         raise
     except json.JSONDecodeError as e:
-        print(f"\n❌ Eroare la parsarea JSON-ului de la Gemini: {e}")
+        print(f"\n❌ Eroare la parsarea JSON-ului de la DeepSeek: {e}")
         raise
     except Exception as e:
         print(f"\n❌ Eroare neașteptată: {e}")
