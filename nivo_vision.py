@@ -124,7 +124,13 @@ def main():
     print("  Nivo Vision - Procesare Buletin Nivologic ANM")
     print("=" * 50)
 
+    # Debug: afișează toate variabilele de mediu disponibile
+    env_keys = [k for k in os.environ.keys()]
+    print(f"Variabile de mediu disponibile: {env_keys}")
+
     api_key = os.environ.get("DEEPSEEK_API_KEY")
+    print(f"DEEPSEEK_API_KEY prezent: {bool(api_key)}")
+    
     if not api_key:
         raise ValueError("DEEPSEEK_API_KEY nu este setat!")
 
