@@ -12,7 +12,7 @@ jobs:
     permissions:
       contents: write
 
-        steps:
+    steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -26,14 +26,14 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Debug secret
+        env:
+          DEEPSEEK_API_KEY: "${{ secrets.DEEPSEEK_API_KEY }}"
         run: |
           if [ -z "$DEEPSEEK_API_KEY" ]; then
             echo "SECRET NU E SETAT"
           else
             echo "SECRET OK (${#DEEPSEEK_API_KEY} caractere)"
           fi
-        env:
-          DEEPSEEK_API_KEY: "${{ secrets.DEEPSEEK_API_KEY }}"
 
       - name: Rulare Nivo Vision
         env:
@@ -52,15 +52,3 @@ jobs:
             git commit -m "🏔️ Update date nivologie: $DATE"
             git push
           fi
-```
-
----
-
-Structura de foldere în repository:
-```
-repo/
-├── nivo_vision.py
-├── requirements.txt
-└── .github/
-    └── workflows/
-        └── nivo_vision.yml
