@@ -12,7 +12,7 @@ jobs:
     permissions:
       contents: write
 
-    steps:
+        steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -25,10 +25,6 @@ jobs:
       - name: Instalare dependențe
         run: pip install -r requirements.txt
 
-      - name: Rulare Nivo Vision
-        env:
-          DEEPSEEK_API_KEY: "${{ secrets.DEEPSEEK_API_KEY }}"
-        run: python nivo_vision.py
       - name: Debug secret
         run: |
           if [ -z "$DEEPSEEK_API_KEY" ]; then
@@ -38,6 +34,12 @@ jobs:
           fi
         env:
           DEEPSEEK_API_KEY: "${{ secrets.DEEPSEEK_API_KEY }}"
+
+      - name: Rulare Nivo Vision
+        env:
+          DEEPSEEK_API_KEY: "${{ secrets.DEEPSEEK_API_KEY }}"
+        run: python nivo_vision.py
+
       - name: Commit și Push
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
