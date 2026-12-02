@@ -1,12 +1,12 @@
 {
-  "data_actualizare": "2026-11-28",
+  "data_actualizare": "2026-12-01",
   "fagaras": {
-    "peste_1800": 2,
-    "sub_1800": 2
+    "peste_1800": 1,
+    "sub_1800": 1
   },
   "bucegi": {
     "peste_1800": 2,
-    "sub_1800": 2
+    "sub_1800": 1
   },
   "rodnei": {
     "peste_1800": 1,
@@ -73,8 +73,8 @@
     "sub_1800": 2
   },
   "iezer_papusa": {
-    "peste_1800": 2,
-    "sub_1800": 2
+    "peste_1800": 1,
+    "sub_1800": 1
   },
   "hasmas": {
     "peste_1800": 1,
@@ -86,11 +86,11 @@
   },
   "baiului": {
     "peste_1800": 2,
-    "sub_1800": 2
+    "sub_1800": 1
   },
   "postavaru": {
     "peste_1800": 2,
-    "sub_1800": 2
+    "sub_1800": 1
   },
   "piatra_mare": {
     "peste_1800": 2,
@@ -105,16 +105,16 @@
     "sub_1800": 2
   },
   "piatra_craiului": {
-    "peste_1800": 2,
-    "sub_1800": 2
+    "peste_1800": 1,
+    "sub_1800": 1
   },
   "leaota": {
     "peste_1800": 2,
-    "sub_1800": 2
+    "sub_1800": 1
   },
   "cernei": {
     "peste_1800": 0,
     "sub_1800": 0
   },
-  "timestamp_procesare": "2026-11-30T20:58:16.588810Z"
+  "timestamp_procesare": "2026-12-02T05:32:40.810435Z"
 }
