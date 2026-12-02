@@ -2,7 +2,7 @@
   "data_actualizare": "2026-12-01",
   "fagaras": {
     "peste_1800": 1,
-    "sub_1800": 1
+    "sub_1800": 0
   },
   "bucegi": {
     "peste_1800": 2,
@@ -10,55 +10,39 @@
   },
   "rodnei": {
     "peste_1800": 1,
-    "sub_1800": 1
+    "sub_1800": 0
   },
   "calimani": {
     "peste_1800": 1,
-    "sub_1800": 1
+    "sub_1800": 0
   },
   "bistritei": {
     "peste_1800": 1,
-    "sub_1800": 1
+    "sub_1800": 0
   },
   "ceahlau": {
     "peste_1800": 1,
-    "sub_1800": 1
+    "sub_1800": 0
   },
   "tarcu": {
     "peste_1800": 1,
-    "sub_1800": 1
+    "sub_1800": 0
   },
   "godeanu": {
     "peste_1800": 1,
-    "sub_1800": 1
+    "sub_1800": 0
   },
   "parang": {
     "peste_1800": 1,
-    "sub_1800": 1
+    "sub_1800": 0
   },
   "sureanu": {
     "peste_1800": 1,
-    "sub_1800": 1
-  },
-  "retezat": {
-    "peste_1800": 1,
-    "sub_1800": 1
-  },
-  "occidentali": {
-    "peste_1800": 2,
-    "sub_1800": 2
-  },
-  "apuseni": {
-    "peste_1800": 2,
-    "sub_1800": 2
+    "sub_1800": 0
   },
   "vladeasa": {
     "peste_1800": 1,
     "sub_1800": 1
-  },
-  "bihor": {
-    "peste_1800": 2,
-    "sub_1800": 2
   },
   "muntele_mare": {
     "peste_1800": 1,
@@ -68,21 +52,37 @@
     "peste_1800": 1,
     "sub_1800": 1
   },
+  "retezat": {
+    "peste_1800": 1,
+    "sub_1800": 0
+  },
+  "apuseni": {
+    "peste_1800": 1,
+    "sub_1800": 1
+  },
+  "bihor": {
+    "peste_1800": 1,
+    "sub_1800": 1
+  },
+  "occidentali": {
+    "peste_1800": 1,
+    "sub_1800": 1
+  },
   "semenic": {
-    "peste_1800": 2,
-    "sub_1800": 2
+    "peste_1800": 1,
+    "sub_1800": 0
   },
   "iezer_papusa": {
     "peste_1800": 1,
-    "sub_1800": 1
+    "sub_1800": 0
   },
-  "hasmas": {
-    "peste_1800": 1,
-    "sub_1800": 1
-  },
-  "ciucas": {
+  "piatra_craiului": {
     "peste_1800": 2,
-    "sub_1800": 2
+    "sub_1800": 1
+  },
+  "leaota": {
+    "peste_1800": 2,
+    "sub_1800": 1
   },
   "baiului": {
     "peste_1800": 2,
@@ -94,27 +94,27 @@
   },
   "piatra_mare": {
     "peste_1800": 2,
-    "sub_1800": 2
+    "sub_1800": 1
+  },
+  "ciucas": {
+    "peste_1800": 2,
+    "sub_1800": 1
   },
   "penteleu": {
     "peste_1800": 2,
-    "sub_1800": 2
+    "sub_1800": 1
   },
   "vrancei": {
     "peste_1800": 2,
-    "sub_1800": 2
+    "sub_1800": 1
   },
-  "piatra_craiului": {
+  "hasmas": {
     "peste_1800": 1,
-    "sub_1800": 1
-  },
-  "leaota": {
-    "peste_1800": 2,
-    "sub_1800": 1
+    "sub_1800": 0
   },
   "cernei": {
     "peste_1800": 0,
     "sub_1800": 0
   },
-  "timestamp_procesare": "2026-12-02T05:32:40.810435Z"
+  "timestamp_procesare": "2026-12-02T15:30:20.777860Z"
 }
