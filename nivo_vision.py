@@ -11,56 +11,43 @@ ANM_PDF_URL = "https://www.meteoromania.ro/Upload-Produse/nivologie/nivologie.pd
 OUTPUT_FILE = "date_nivologie.json"
 DEEPSEEK_MODEL = "deepseek-chat"
 
+EXPLICIT = [
+    "fagaras", "bucegi", "rodnei", "calimani", "bistritei", "ceahlau",
+    "tarcu", "godeanu", "parang", "sureanu",
+    "vladeasa", "muntele_mare", "gilau",
+]
+
 PROMPT = """
-Din buletinul nivometeorologic atașat, extrage riscul de avalanșă pentru fiecare masiv montan menționat.
-Returnează DOAR un JSON valid, fără text suplimentar, fără markdown, fără ```json```.
-Structura exactă:
+Din buletinul nivometeorologic, extrage riscul de avalanșă DOAR pentru masivele
+menționate explicit în text sau în legenda hărții.
+Returnează DOAR un JSON valid, fără text suplimentar, fără markdown.
+
+Structura:
 {
   "data_actualizare": "YYYY-MM-DD",
-  "fagaras": {"peste_1800": 3, "sub_1800": 2},
-  "bucegi": {"peste_1800": 3, "sub_1800": 2},
-  "rodnei": {"peste_1800": 3, "sub_1800": 2},
-  "calimani": {"peste_1800": 2, "sub_1800": 2},
-  "bistritei": {"peste_1800": 2, "sub_1800": 2},
-  "ceahlau": {"peste_1800": 2, "sub_1800": 2},
-  "tarcu": {"peste_1800": 3, "sub_1800": 2},
-  "godeanu": {"peste_1800": 3, "sub_1800": 2},
-  "parang": {"peste_1800": 3, "sub_1800": 2},
-  "sureanu": {"peste_1800": 3, "sub_1800": 2},
-  "retezat": {"peste_1800": 3, "sub_1800": 2},
-  "occidentali": {"peste_1800": 2, "sub_1800": 2},
-  "apuseni": {"peste_1800": 2, "sub_1800": 2},
-  "vladeasa": {"peste_1800": 2, "sub_1800": 2},
-  "bihor": {"peste_1800": 2, "sub_1800": 2},
-  "muntele_mare": {"peste_1800": 2, "sub_1800": 2},
-  "gilau": {"peste_1800": 2, "sub_1800": 2},
-  "semenic": {"peste_1800": 2, "sub_1800": 2},
-  "iezer_papusa": {"peste_1800": 3, "sub_1800": 2},
-  "hasmas": {"peste_1800": 2, "sub_1800": 2},
-  "ciucas": {"peste_1800": 2, "sub_1800": 2},
-  "baiului": {"peste_1800": 3, "sub_1800": 2},
-  "postavaru": {"peste_1800": 3, "sub_1800": 2},
-  "piatra_mare": {"peste_1800": 2, "sub_1800": 2},
-  "penteleu": {"peste_1800": 2, "sub_1800": 2},
-  "vrancei": {"peste_1800": 2, "sub_1800": 2},
-  "piatra_craiului": {"peste_1800": 3, "sub_1800": 2},
-  "leaota": {"peste_1800": 3, "sub_1800": 2},
-  "cernei": {"peste_1800": 0, "sub_1800": 0}
+  "fagaras": {"peste_1800": 0, "sub_1800": 0},
+  "bucegi": {"peste_1800": 0, "sub_1800": 0},
+  "rodnei": {"peste_1800": 0, "sub_1800": 0},
+  "calimani": {"peste_1800": 0, "sub_1800": 0},
+  "bistritei": {"peste_1800": 0, "sub_1800": 0},
+  "ceahlau": {"peste_1800": 0, "sub_1800": 0},
+  "tarcu": {"peste_1800": 0, "sub_1800": 0},
+  "godeanu": {"peste_1800": 0, "sub_1800": 0},
+  "parang": {"peste_1800": 0, "sub_1800": 0},
+  "sureanu": {"peste_1800": 0, "sub_1800": 0},
+  "vladeasa": {"peste_1800": 0, "sub_1800": 0},
+  "muntele_mare": {"peste_1800": 0, "sub_1800": 0},
+  "gilau": {"peste_1800": 0, "sub_1800": 0}
 }
 
 Reguli:
-- Niveluri: 0=necunoscut, 1=scăzut, 2=moderat, 3=însemnat, 4=ridicat, 5=foarte ridicat
-- Dacă un masiv apare explicit în buletin, folosește valorile din text
-- Dacă un masiv NU apare explicit, folosește cel mai apropiat geografic ca fallback:
-  - piatra_craiului, leaota, iezer_papusa → fagaras/bucegi
-  - godeanu, sureanu, retezat → tarcu/parang
-  - bistritei, calimani → rodnei dacă diferă, altfel valoarea lor proprie
-  - hasmas, ceahlau → valoarea lor sau orientali general
-  - baiului, postavaru, piatra_craiului → bucegi
-  - ciucas, piatra_mare, vrancei, penteleu → occidentali
-  - semenic → occidentali
-  - cernei → 0 dacă nu e menționat
-- Valorile din structura de mai sus sunt EXEMPLE, nu valori reale — citește din document
+- Scala: 1=redus, 2=moderat, 3=însemnat, 4=mare, 5=foarte mare, 0=necunoscut
+- Un raport regional se aplică tuturor masivelor listate în el
+- "peste_1800": riscul indicat pentru zona de peste 1800 m
+  (dacă raportul dă un interval, ex. 1500-1800 m, folosește riscul lui)
+- "sub_1800": dacă textul spune că sub 1800 m nu sunt riscuri sau stratul se
+  consolidează, pune 1; dacă nu spune nimic despre această zonă, pune 0
+- NU inventa valori. Dacă un masiv nu apare, lasă 0.
 """
 
 
