@@ -152,6 +152,7 @@ def main():
     try:
         pdf_bytes = download_pdf(ANM_PDF_URL)
         data = analyze_with_deepseek(pdf_bytes, api_key)
+        data = apply_fallbacks(data)
         save_json(data, OUTPUT_FILE)
 
         print(f"\n✅ Procesare completă! Data: {data.get('data_actualizare', 'N/A')}")
