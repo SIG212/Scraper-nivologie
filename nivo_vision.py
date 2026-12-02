@@ -50,6 +50,34 @@ Reguli:
 - NU inventa valori. Dacă un masiv nu apare, lasă 0.
 """
 
+# masiv lipsă -> masiv de referință din buletin
+FALLBACKS = {
+    "retezat": "tarcu",
+    "apuseni": "vladeasa",
+    "bihor": "vladeasa",
+    "occidentali": "vladeasa",
+    "semenic": "tarcu",
+    "iezer_papusa": "fagaras",
+    "piatra_craiului": "bucegi",
+    "leaota": "bucegi",
+    "baiului": "bucegi",
+    "postavaru": "bucegi",
+    "piatra_mare": "bucegi",
+    "ciucas": "bucegi",
+    "penteleu": "bucegi",
+    "vrancei": "bucegi",
+    "hasmas": "bistritei",
+}
+UNKNOWN = {"peste_1800": 0, "sub_1800": 0}
+
+
+def apply_fallbacks(data: dict) -> dict:
+    for masiv in EXPLICIT:
+        data.setdefault(masiv, dict(UNKNOWN))
+    for masiv, ref in FALLBACKS.items():
+        data[masiv] = dict(data.get(ref, UNKNOWN))
+    data["cernei"] = dict(UNKNOWN)  # nemenționat în buletine
+    return data
 
 def download_pdf(url: str) -> bytes:
     print(f"[1/4] Descărcare PDF de la: {url}")
