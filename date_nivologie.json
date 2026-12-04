@@ -1,8 +1,8 @@
 {
-  "data_actualizare": "2026-12-01",
+  "data_actualizare": "2026-12-04",
   "fagaras": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "bucegi": {
     "peste_1800": 2,
@@ -10,71 +10,71 @@
   },
   "rodnei": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "calimani": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "bistritei": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "ceahlau": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "tarcu": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "godeanu": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "parang": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "sureanu": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "vladeasa": {
-    "peste_1800": 1,
-    "sub_1800": 1
+    "peste_1800": 0,
+    "sub_1800": 0
   },
   "muntele_mare": {
-    "peste_1800": 1,
-    "sub_1800": 1
+    "peste_1800": 0,
+    "sub_1800": 0
   },
   "gilau": {
-    "peste_1800": 1,
-    "sub_1800": 1
+    "peste_1800": 0,
+    "sub_1800": 0
   },
   "retezat": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "apuseni": {
-    "peste_1800": 1,
-    "sub_1800": 1
+    "peste_1800": 0,
+    "sub_1800": 0
   },
   "bihor": {
-    "peste_1800": 1,
-    "sub_1800": 1
+    "peste_1800": 0,
+    "sub_1800": 0
   },
   "occidentali": {
-    "peste_1800": 1,
-    "sub_1800": 1
+    "peste_1800": 0,
+    "sub_1800": 0
   },
   "semenic": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "iezer_papusa": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "piatra_craiului": {
     "peste_1800": 2,
@@ -110,11 +110,11 @@
   },
   "hasmas": {
     "peste_1800": 1,
-    "sub_1800": 0
+    "sub_1800": 1
   },
   "cernei": {
     "peste_1800": 0,
     "sub_1800": 0
   },
-  "timestamp_procesare": "2026-12-03T09:58:42.184903Z"
+  "timestamp_procesare": "2026-12-04T16:43:25.991309Z"
 }
