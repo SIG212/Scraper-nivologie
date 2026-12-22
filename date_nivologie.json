@@ -1,5 +1,5 @@
 {
-  "data_actualizare": "2026-12-21",
+  "data_actualizare": "2026-12-22",
   "fagaras": {
     "peste_1800": 2,
     "sub_1800": 1
@@ -9,19 +9,19 @@
     "sub_1800": 1
   },
   "rodnei": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "calimani": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "bistritei": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "ceahlau": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "tarcu": {
@@ -41,15 +41,15 @@
     "sub_1800": 1
   },
   "vladeasa": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "muntele_mare": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "gilau": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "retezat": {
@@ -57,15 +57,15 @@
     "sub_1800": 1
   },
   "apuseni": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "bihor": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "occidentali": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "semenic": {
@@ -109,12 +109,12 @@
     "sub_1800": 1
   },
   "hasmas": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "cernei": {
     "peste_1800": 0,
     "sub_1800": 0
   },
-  "timestamp_procesare": "2026-12-21T17:42:23.685773Z"
+  "timestamp_procesare": "2026-12-22T15:40:04.809356Z"
 }
