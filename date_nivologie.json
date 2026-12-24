@@ -1,5 +1,5 @@
 {
-  "data_actualizare": "2026-12-22",
+  "data_actualizare": "2026-12-24",
   "fagaras": {
     "peste_1800": 2,
     "sub_1800": 1
@@ -25,19 +25,19 @@
     "sub_1800": 1
   },
   "tarcu": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "godeanu": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "parang": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "sureanu": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "vladeasa": {
@@ -53,7 +53,7 @@
     "sub_1800": 1
   },
   "retezat": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "apuseni": {
@@ -69,7 +69,7 @@
     "sub_1800": 1
   },
   "semenic": {
-    "peste_1800": 2,
+    "peste_1800": 1,
     "sub_1800": 1
   },
   "iezer_papusa": {
@@ -116,5 +116,5 @@
     "peste_1800": 0,
     "sub_1800": 0
   },
-  "timestamp_procesare": "2026-12-23T15:37:37.070096Z"
+  "timestamp_procesare": "2026-12-24T15:31:10.513642Z"
 }
