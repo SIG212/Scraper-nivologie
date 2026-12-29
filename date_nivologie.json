@@ -1,5 +1,5 @@
 {
-  "data_actualizare": "2026-12-27",
+  "data_actualizare": "2026-12-29",
   "fagaras": {
     "peste_1800": 2,
     "sub_1800": 1
@@ -116,5 +116,5 @@
     "peste_1800": 0,
     "sub_1800": 0
   },
-  "timestamp_procesare": "2026-12-28T18:45:33.906924Z"
+  "timestamp_procesare": "2026-12-29T16:18:42.550626Z"
 }
